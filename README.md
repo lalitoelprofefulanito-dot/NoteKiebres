@@ -6,7 +6,7 @@ Aplicación de autoestudio para aprender a pensar con 26 organizadores gráficos
 
 - `index.html`: la aplicación completa en un solo archivo. **Se genera** desde el motor común que vive en el repositorio [Organizatones_para_Preguntones](https://github.com/lalitoelprofefulanito-dot/Organizatones_para_Preguntones) (`fuente/motor.html` y `fuente/construir.py`); no se edita a mano. El mismo script actualiza el nombre de la caché en `sw.js`, así la copia instalada se renueva sola cuando cambia la aplicación.
 
-En el organizador, los recuadros del panel se pliegan tocando su título. En el celular empiezan plegados, ▾ oculta el panel y el tablero se amplía para llenar la pantalla (se recorre con el dedo; «Completo» lo muestra entero).
+En el organizador, los recuadros del panel se pliegan tocando su título; los de «Reconoce» y las preguntas para comprobar empiezan plegados (en el celular, todos). En el celular, las herramientas quedan detrás del botón «🛠 Herramientas» y los momentos se resumen en una línea con «Cambiar ▾»: se abren con un toque y se contraen solos tras 5 segundos sin usarlos. ▾ oculta el panel y el tablero se amplía para llenar la pantalla (se recorre con el dedo; «Completo» lo muestra entero). Con el micrófono 🎤 se puede decir «guardar», «salir al menú» o «abre primer grado».
 
 Secciones: Inicio (con «¿Qué quieres hacer hoy?»), Organizadores (los 26, con filtros por tipo de pensamiento), Mi plan (lo que sigue, a tu ritmo y sin reloj), Mi cuaderno, Método, Elegir, Retos y Mi avance (indicador de la rúbrica de 3 niveles).
 
