@@ -8,6 +8,8 @@ Aplicación de autoestudio para aprender a pensar con 26 organizadores gráficos
 
 En el organizador, los recuadros del panel se pliegan tocando su título; los de «Reconoce» y las preguntas para comprobar empiezan plegados (en el celular, todos). En el celular, las herramientas quedan detrás del botón «🛠 Herramientas» y los momentos se resumen en una línea con «Cambiar ▾»: se abren con un toque y se contraen solos tras 5 segundos sin usarlos. ▾ oculta el panel y el tablero se amplía para llenar la pantalla (se recorre con el dedo; «Completo» lo muestra entero). Con el micrófono 🎤 se puede decir «guardar», «salir al menú» o «abre primer grado».
 
+Al pie de la página hay dos botones: **🗑 Borrar datos…** (pregunta qué borrar —organizadores, cuaderno e historial, preferencias, respaldo automático—, pide escribir BORRAR y descarga un respaldo antes) y **☁ Respaldo automático** (envía de lunes a viernes, dentro del ciclo escolar y fuera de vacaciones, una copia a Google Drive y, si se quiere, al correo, mediante un puente de Google Apps Script cuyo código y pasos vienen en la misma ventana; solo envía con la página abierta, a la hora elegida o al abrirla el siguiente día hábil).
+
 Secciones: Inicio (con «¿Qué quieres hacer hoy?»), Organizadores (los 26, con filtros por tipo de pensamiento), Mi plan (lo que sigue, a tu ritmo y sin reloj), Mi cuaderno, Método, Elegir, Retos y Mi avance (indicador de la rúbrica de 3 niveles).
 
 Autor: Eduardo Kantún Martínez. Desarrollado con apoyo de IA (Claude), con dirección y revisión del autor.
