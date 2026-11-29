@@ -18,4 +18,4 @@ Autor: Eduardo Kantún Martínez. Desarrollado con apoyo de IA (Claude), con dir
 
 
 ## Instalar
-Abre la página en el celular o la computadora y toca **⬇ Instalar NoteKiebres** (o «Agregar a pantalla de inicio»). Funciona sin internet una vez abierta. Incluye `manifest.webmanifest`, `sw.js` e íconos, listos para empaquetar después para Play Store.
+Abre la página en el celular o la computadora: en Chrome, Edge o Samsung Internet el inicio ofrece **Instalar** (dentro de la página, con «Ahora no») y al pie de cada página queda **📲 Instalar la app**; en iPhone o iPad ese botón explica «Compartir → Agregar a pantalla de inicio». Funciona sin internet una vez abierta. Incluye `manifest.webmanifest`, `sw.js` e íconos, listos para empaquetar después para Play Store.
