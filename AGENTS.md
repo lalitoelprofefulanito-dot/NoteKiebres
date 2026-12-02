@@ -18,6 +18,7 @@ R4. Solo se muestran las órdenes de voz que funcionan en NoteKiebres, no las de
 - Guardián 4D en verde (comprueba que `index.html` sea idéntico a lo que sale del motor común).
 
 ## Nunca
+- Cambios de más de 400 líneas en un solo paso. Excepción: Eduardo puede aprobar un cambio grande (p. ej. una actualización del motor de voz) con la marca `[cambio-grande-aprobado]` en el título al integrarlo; la IA nunca escribe esa marca.
 - Editar `index.html` a mano: el guardián lo rechaza.
 - Cambiar pruebas sin la marca `[pruebas-aprobadas]`.
 
