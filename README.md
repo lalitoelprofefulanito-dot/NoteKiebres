@@ -2,9 +2,26 @@
 
 **¡Organiza tus ideas sin quebrarte la cabeza!**
 
-Aplicación de autoestudio para aprender a pensar con 26 organizadores gráficos en 4 momentos: Reconoce, Comprende, Construye y Elige. Funciona sin internet; todo se guarda en el propio navegador.
+Aplicación para personas jóvenes y adultas —docentes, madres y padres de familia, y quien estudia por su cuenta— para aprender a pensar con 26 organizadores gráficos en 4 momentos: Reconoce, Comprende, Construye y Elige. Funciona sin internet; todo se guarda en el propio navegador.
+
+**Plan gratis y membresía (v23, 30/11/2026).** NoteKiebres es gratis y tiene una membresía opcional (**$39 MXN al mes** o **$299 MXN al año**, con 7 días gratis):
+
+| Lo que puedes hacer | Gratis | Membresía |
+|---|---|---|
+| Conocer y comprender los 26 organizadores, lecturas, Mi plan, voz, letra grande, temas | ✓ | ✓ |
+| Guardar y abrir tu copia en archivo, borrar tus datos | ✓ | ✓ |
+| Construir en el tablero | 5 (Telaraña, Cuadro en T, Cadena de secuencia, Causa y efecto, KWL) | Los 26 |
+| Mi cuaderno | 10 trabajos recientes | Sin límite |
+| Retos | 3 de muestra | Todos y el juego |
+| Mi avance, imprimir, guardar como imagen, respaldo automático | — | ✓ |
+
+Hoy la membresía es una **vista previa**: los botones de precio la activan en el aparato sin cobrar. El cobro real se conectará con la facturación de Google Play (suscripción `notekiebres_membresia`, planes base `mensual` y `anual`) cuando la app esté en Play Store. Tus trabajos nunca se bloquean.
+
+**Contenido para adultos (v23).** Las lecturas de ejemplo, los retos y los ejemplos del tablero ya no hablan de salón, recreo ni grados: usan la casa, el trabajo, la colonia y la biblioteca pública. Los cambios viven en `fuente/notekiebres_adultos.py` del repositorio Organizatones_para_Preguntones; Organizatones conserva sus ejemplos escolares.
 
 - `index.html`: la aplicación completa en un solo archivo. **Se genera** desde el motor común que vive en el repositorio [Organizatones_para_Preguntones](https://github.com/lalitoelprofefulanito-dot/Organizatones_para_Preguntones) (`fuente/motor.html` y `fuente/construir.py`); no se edita a mano. El mismo script actualiza el nombre de la caché en `sw.js`, así la copia instalada se renueva sola cuando cambia la aplicación.
+
+**Voz unificada (v22, 30/11/2026):** el micrófono es ahora el **motor común Voz Accesible 2.5** (`voz-accesible/voz-accesible.js` del repositorio Organizatones_para_Preguntones), el mismo de Vozcalizador, EVAU, Tandas de acomodo y El cajero. Se conservan todas las órdenes propias (piezas, flechas, colores, tablas, sesión, sorteo, letra, menú). Nuevo: «espera» / «sigue escuchando», «lee más despacio», «pícale a …», «el once»… La ventana «Órdenes de voz» lleva el nombre de esta app y solo muestra lo que aquí se puede decir. Desde la 2.5 (30/11/2026): no obedece negaciones («no borres…»), explica en vez de ejecutar las preguntas «¿cómo puedo…?», y «háblame» lee los avisos en voz alta.
 
 **Piezas siempre a la mano (desde la v22, motor común):** en la barra del tablero hay un botón **🧩 Piezas** (también en celular, junto a «🛠 Herramientas») que abre un panel con todas las piezas del organizador: **+** para agregar, **−** para quitar o arrastrar al tablero; abajo, «Volver a armar el organizador» con cada forma **📄 En blanco** o **Con ejemplo**. Si el tablero queda vacío (por «Vaciar» o al quitar todo), aparece al centro: **Plantilla en blanco**, **Con el ejemplo**, **Pieza por pieza** y **↶ Deshacer**. Por voz: «abre piezas», «vacía el tablero», «plantilla en blanco», «pon el ejemplo», «cierra piezas».
 

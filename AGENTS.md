@@ -1,5 +1,5 @@
 # NoteKiebres — ficha para cualquier IA
-> BORRADOR preparado por Claude el 01/12/2026. Eduardo debe corregirlo y aprobarlo.
+> Ficha oficial, aprobada por Eduardo el 01/12/2026. Solo Eduardo autoriza cambiar sus reglas.
 
 Propósito: app de autoestudio para aprender a pensar con 26 organizadores gráficos («¡Organiza tus ideas sin quebrarte la cabeza!»).
 Público: docentes, madres y padres de familia (ya no público infantil). Se planea publicar en Google Play con versión gratuita y de pago.
