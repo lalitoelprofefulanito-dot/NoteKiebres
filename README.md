@@ -39,7 +39,7 @@ Al pie de la página hay dos botones: **🗑 Borrar datos…** (pregunta qué bo
 
 Secciones: Inicio (con «¿Qué quieres hacer hoy?»), Organizadores (los 26, con filtros por tipo de pensamiento), Mi plan (lo que sigue, a tu ritmo y sin reloj), Mi cuaderno, Método, Elegir, Retos y Mi avance (indicador de la rúbrica de 3 niveles).
 
-Autor: Eduardo Kantún Martínez. Desarrollado con apoyo de IA (Claude), con dirección y revisión del autor.
+Autor: lalitoelprofefulanito. Desarrollado con apoyo de IA (Claude), con dirección y revisión del autor.
 
 
 ## Instalar
