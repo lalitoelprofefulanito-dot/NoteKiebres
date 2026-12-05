@@ -951,12 +951,40 @@ html.va-franja .dlg{max-height:calc(92vh - var(--va-abajo,0px));max-height:calc(
  .moms{grid-template-columns:repeat(4,minmax(0,1fr)) 46px}
  .moms .momtg{display:block;border:0;background:#fff;font-size:22px;font-weight:bold;color:var(--c)}
  html[data-tema="oscuro"] .moms .momtg{background:#16213F}
- body:has(#side.closed) #va-mic{bottom:66px!important}
+ body:has(#side.closed:not(.rec15)) #va-mic{bottom:66px!important}
  #zf{min-width:5.9em}
 }
 @media print{
  .plg{border:0}
  .plg>summary{display:none}
+}
+/* celular: barras mínimas para que el organizador quepa completo (herramientas flotando arriba, momentos como botón abajo) */
+@media (max-width:899px){
+ .tools.rec15{position:absolute;top:6px;left:6px;z-index:6;padding:0;gap:4px;background:transparent;border:0;flex-wrap:nowrap;overflow:visible;align-items:center}
+ .tools.rec15>.tb{min-height:34px;padding:2px 10px;font-size:15px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+ .tools.rec15 .svst{background:rgba(255,255,255,.9);border-radius:8px;padding:1px 6px}
+ .tools.rec15~.wrap{padding-top:44px}
+ .tools.rec15~.hint.show{margin-top:44px}
+ .tools.rec15~.hint.show~.wrap{padding-top:0}
+ .side.closed.rec15{position:fixed;left:8px;bottom:calc(8px + var(--va-abajo,0px));z-index:65;width:auto;max-width:calc(100vw - 80px);background:transparent;border:0}
+ .side.closed.rec15~.work .wrap{padding-bottom:54px}
+ .side.closed.rec15~.work .selbar{bottom:54px}
+ .side.closed.rec15 .mtg15{width:auto;border:2px solid var(--ink);border-radius:20px;padding:4px 12px 4px 6px;box-shadow:0 2px 6px rgba(0,0,0,.18);font-size:15px;min-height:38px}
+ .side.closed.rec15 .mtg15 .sp{flex:0 0 2px}
+ .side.closed.rec15 .mtg15 .cb15{font-size:0}
+ .side.closed.rec15 .mtg15 .cb15::after{content:"▾";font-size:15px}
+ html[data-tema="oscuro"] .tools.rec15>.tb{background:#16213F}
+ html[data-tema="oscuro"] .tools.rec15 .svst{background:rgba(22,33,63,.9)}
+}
+@media print{
+ .wrap{padding:0!important}
+ #bd{margin:0!important}
+}
+/* celular: en las ventanas, los botones de abajo siempre a la vista */
+@media (max-width:700px){
+ .modal .dlg{padding:12px 14px 0}
+ .modal .dlg .acts{position:sticky;bottom:0;background:inherit;margin:10px -14px 0;padding:8px 14px 12px;border-top:1px solid #D5DBE7}
+ html[data-tema="oscuro"] .modal .dlg .acts{border-top-color:#3A4A72}
 }
 /* borrar datos y respaldo automático */
 .pie-datos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
@@ -3273,7 +3301,7 @@ function openOrg(n){const o=ORGS[n-1];if(!o)return home();SV={st:'',err:false};S
  const fc=COL[FAM[o.fam].c],x=OY[o.n];
  $('#app').innerHTML=`<div class="bld" style="--c:${fc}"><header class="bh"><a class="tb" href="${S.back||'#'}" aria-label="Volver">←<span class="hide-s"> Volver</span></a><span class="nb">${pad(o.n)}</span><div class="bt"><b>${o.name}</b><small>${FAM[o.fam].n.toUpperCase()} · ${o.cat}${x&&!GEN?` · se introduce en ${x.grado}.º`:''}</small></div><span style="flex:1"></span>${SCH?`<button class="tb sm ctxb" data-z="ctxdlg" title="Grupo con el que se trabaja">👥 ${ctxTxt()}</button>`:''}${GEN||CTX?'':`<label class="hide-s" style="font-weight:bold">Grado <select class="gsel" id="gsel" aria-label="Grado">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${g===GR?'selected':''}>${g}.º</option>`).join('')}</select></label><button class="tb sm hide-s ${DOC?'on':''}" data-docm="1" title="Notas para el docente">Docente</button>`}${GEN?temaBtns():''}<button class="tb sm" data-z="decir" title="Leer en voz alta el panel" aria-label="Leer en voz alta">🔊</button>${SCH?'<button class="tb sm hide-s" data-z="sorteo" title="Sorteo de número de lista" aria-label="Sorteo">🎲</button><button class="tb sm hide-s" data-z="proy" title="Modo proyector (letra grande, pantalla completa)" aria-label="Modo proyector">📽</button>':''}<button class="tb only-m" data-z="bhmas" aria-label="Más opciones" title="Más opciones">⋯</button><button class="tb" id="tgl" title="Muestra u oculta el panel para tener más tablero">Ocultar panel</button></header>
  <aside class="side" id="side"><button class="mtg15" data-z="mtg15" aria-expanded="false" aria-label="Ver los momentos"></button><nav class="moms" role="tablist" aria-label="Momentos">${MOMS.map((m,i)=>`<button role="tab" data-mo="${i}"><span class="mn">${i+1}</span><span>${m[0]}</span><small>${m[1]}</small></button>`).join('')}<button class="momtg" id="momtg" data-z="panel" aria-expanded="true" aria-label="Ocultar las explicaciones para ver más tablero" title="Ocultar las explicaciones">▾</button></nav><div class="etps" id="etps" hidden></div><div class="pane" id="pane"></div></aside>
- <main class="work"><div class="tools"><button class="tb tlb15" data-z="tlb15" aria-expanded="false">🛠 Herramientas ▸</button><button class="tb" id="undo" disabled>↶ Deshacer</button><button class="tb pzb" data-z="piezas" aria-expanded="false" title="Todas las piezas de este organizador, para agregarlas o volver a armarlo">🧩 Piezas</button><button class="tb" id="lnk">→ Unir con flecha</button><button class="tb" id="zo" aria-label="Alejar">−</button><button class="tb" id="zf">Ajustar</button><button class="tb" id="zi" aria-label="Acercar">+</button><span class="svst" id="svst" aria-live="polite"></span><button class="tb" data-z="bdgrande">🔍 En grande</button><span class="sp"></span><details class="mas-opciones"><summary class="tb">Más ▾</summary><span class="mas-opciones-lista"><label class="fsel" title="Tipo de letra del organizador">Letra <select id="fontsel" aria-label="Tipo de letra">${FONTS.map((f,i)=>`<option value="${i}" ${(S.meta.font||0)===i?'selected':''} style="font-family:${f[1]}">${f[0]}</option>`).join('')}</select></label><button class="tb" id="read">Leer</button><button class="tb" id="img">Imagen</button><button class="tb red" id="clr">Vaciar</button></span></details></div>
+ <main class="work"><div class="tools"><button class="tb tlb15" data-z="tlb15" aria-expanded="false" aria-label="Herramientas" title="Herramientas">🛠 ▸</button><button class="tb" id="undo" disabled>↶ Deshacer</button><button class="tb pzb" data-z="piezas" aria-expanded="false" title="Todas las piezas de este organizador, para agregarlas o volver a armarlo">🧩 Piezas</button><button class="tb" id="lnk">→ Unir con flecha</button><button class="tb" id="zo" aria-label="Alejar">−</button><button class="tb" id="zf">Ajustar</button><button class="tb" id="zi" aria-label="Acercar">+</button><span class="svst" id="svst" aria-live="polite"></span><button class="tb" data-z="bdgrande">🔍 En grande</button><span class="sp"></span><details class="mas-opciones"><summary class="tb">Más ▾</summary><span class="mas-opciones-lista"><label class="fsel" title="Tipo de letra del organizador">Letra <select id="fontsel" aria-label="Tipo de letra">${FONTS.map((f,i)=>`<option value="${i}" ${(S.meta.font||0)===i?'selected':''} style="font-family:${f[1]}">${f[0]}</option>`).join('')}</select></label><button class="tb" id="read">Leer</button><button class="tb" id="img">Imagen</button><button class="tb red" id="clr">Vaciar</button></span></details></div>
  <div class="hint" id="hint"></div><div class="wrap" id="wrap"><svg id="bd" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="selbar" id="selbar" hidden></div><div class="pzpop" id="pzpop" role="dialog" aria-label="Piezas del organizador" hidden></div><div class="vacio" id="vacio" hidden></div></main></div>`;
  setWF();bindBoard();setMom(S.mom,S.et);fitZoom();render()}
 function setMom(i,e){if(i===2&&S.org&&!nkLibre(S.org.n)){const pn=$('#pane');if(pn&&pn.innerHTML)return nkOfrecer('Construir en «'+S.org.name+'»');i=0}S.mom=i;if(e!=null)S.et=e;S.meta.mom=i;S.meta.et=S.et;S.meta.momv=S.meta.momv||[];if(!S.meta.momv.includes(i))S.meta.momv.push(i);if(i===2){S.meta.etv=S.meta.etv||[];if(!S.meta.etv.includes(S.et))S.meta.etv.push(S.et)}save();
@@ -3333,13 +3361,21 @@ function vacioPinta(){const v=$('#vacio'),pz=$('#pzpop');if(!v||!S.org)return;co
 function render(){RORG=S.org;const bd=$('#bd');if(!bd)return;bd.innerHTML=boardInner(S.P,S.C,false,false);selbar();updCounts();hint();vacioPinta();if(GEN){nkClase();nkVelo()}}
 function quickConns(){const l=$('#lyC');if(l)l.innerHTML=connsSVG(S.P,S.C,false,false)}
 function hint(){const h=$('#hint');if(!h)return;if(S.link){h.innerHTML=`<span>${S.from?'Ahora toca la pieza de <b>llegada</b>.':'Toca la pieza de <b>salida</b> de la flecha.'}</span><button class="tb" id="lnkoff">Terminar</button>`;h.classList.add('show')}else h.classList.remove('show');$('#lnk').classList.toggle('on',S.link)}
-function fitZoom(){const w=$('#wrap');if(!w)return;const fw=(w.clientWidth-14)/W,fh=(w.clientHeight-14)/H,cel=esCel(),
+function fitZoom(){const w=$('#wrap');if(!w)return;S.zman=false;const cel=esCel(),cs=getComputedStyle(w),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,
+ cw=w.clientWidth,ch=w.clientHeight-pt-pb,fw=(cw-14)/W,fh=(ch-14)/H,
  /* la decisión usa la altura total (con o sin barra de desplazamiento) para que no oscile */
- alto=(w.offsetHeight-30)/H,llenar=cel&&!S.todo&&alto>fw*1.15;S.z=Math.max(0.12,llenar?alto:Math.min(fw,fh));applyZoom();w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=0;
+ alto=(w.offsetHeight-pt-pb-30)/H,llenar=cel&&S.amp&&!S.todo&&alto>fw*1.15;
+ /* en celular el organizador se ve completo: se ajusta a lo que hay dibujado, no a toda la hoja («Ampliar» llena el alto) */
+ let caja=null;if(cel&&!llenar&&!S.todo){const bd=$('#bd');let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  if(bd)bd.querySelectorAll(':scope>g').forEach(g=>{try{const b=g.getBBox();if(b.width>0&&b.height>0){x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}}catch(e){/* pieza que el navegador no dibujó: no cuenta para el encuadre */}});
+  if(x1>x0+40&&y1>y0+40){const m=24;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(W,x1+m);y1=Math.min(H,y1+m);caja=[x0,y0,x1-x0,y1-y0]}}
+ S.z=Math.max(0.12,llenar?alto:caja?Math.min((cw-8)/caja[2],(ch-8)/caja[3],1.6):Math.min(fw,fh));applyZoom();
+ const bdv=$('#bd');if(bdv){bdv.style.marginTop=caja&&H*S.z<ch?Math.max(10,(ch-caja[3]*S.z)/2-caja[1]*S.z)+'px':'';bdv.style.marginLeft=caja&&W*S.z<cw?Math.max(0,(cw-caja[2]*S.z)/2-caja[0]*S.z)+'px':''}
+ if(caja&&bdv){const R=w.getBoundingClientRect(),B=bdv.getBoundingClientRect(),ox=B.left-R.left+w.scrollLeft,oy=B.top-R.top+w.scrollTop;w.scrollLeft=ox+caja[0]*S.z-(cw-caja[2]*S.z)/2;w.scrollTop=oy+caja[1]*S.z-pt-(ch-caja[3]*S.z)/2}else{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.scrollTop=0}
  const b=$('#zf');if(b)b.textContent=!cel?'Ajustar':llenar?'Completo':'Ampliar';
  if(llenar&&!lsGet('oya:pista-tablero')){lsSet('oya:pista-tablero','1');setTimeout(()=>toast('Desliza el tablero con el dedo para recorrerlo. «Completo» lo muestra entero.',2600,1),600)}}
 function applyZoom(){const bd=$('#bd');bd.style.width=(W*S.z)+'px';bd.style.height=(H*S.z)+'px'}
-function zoomBy(f){const w=$('#wrap'),cx=(w.scrollLeft+w.clientWidth/2)/S.z,cy=(w.scrollTop+w.clientHeight/2)/S.z;S.z=Math.max(0.25,Math.min(2.5,S.z*f));applyZoom();w.scrollLeft=cx*S.z-w.clientWidth/2;w.scrollTop=cy*S.z-w.clientHeight/2}
+function zoomBy(f){S.zman=true;const w=$('#wrap'),cx=(w.scrollLeft+w.clientWidth/2)/S.z,cy=(w.scrollTop+w.clientHeight/2)/S.z;S.z=Math.max(0.25,Math.min(2.5,S.z*f));applyZoom();w.scrollLeft=cx*S.z-w.clientWidth/2;w.scrollTop=cy*S.z-w.clientHeight/2}
 
 /* ---------- BARRA DE SELECCIÓN ---------- */
 function selbar(){const b=$('#selbar');if(!b)return;const p=S.P.find(q=>q.id===S.sel),c=S.C.find(q=>q.id===S.selC);if(!p&&!c){b.hidden=true;return}b.hidden=false;
@@ -3391,9 +3427,12 @@ function bindBoard(){const bd=$('#bd'),wrap=$('#wrap');
   if(g.m==='mv'){const p=g.p,K=kd(p),now=Date.now();if(S.sel===p.id||(lastTap.id===p.id&&now-lastTap.t<450)){if(K.shape==='table'){const cell=cellAt(p,g.pt);if(S.cell&&S.cell.id===p.id&&S.cell.r===cell.r&&S.cell.c===cell.c){openEdit(p,cell)}else{S.cell=Object.assign({id:p.id},cell);render()}}else openEdit(p,null)}else{S.sel=p.id;S.selC=null;S.cell=K.shape==='table'?Object.assign({id:p.id},cellAt(p,g.pt)):null;render()}lastTap={id:p.id,t:now}}};
  bd.addEventListener('pointerup',end);bd.addEventListener('pointercancel',()=>{if(G&&G.mv){render();save()}G=null});
  bd.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoomBy(e.deltaY<0?1.1:0.9)}},{passive:false});
- TAMANO.disconnect();TAMANO.observe(wrap)}
-/* el tablero se reajusta cuando cambia el espacio que tiene (ventana, panel, proyector, pantalla completa) */
-const TAMANO=new ResizeObserver(()=>{if($('#bd')&&!matchMedia('print').matches)fitZoom()});
+ TAMANO.disconnect();TAM0=null;TAMANO.observe(wrap)}
+/* el tablero se reajusta cuando cambia el espacio que tiene (ventana, panel, proyector, pantalla completa); si solo cambia
+   el alto (franja «Te escucho», teclado) y la persona lo amplió o acercó, se respeta lo que recorrió: no se regresa arriba */
+let TAM0=null;
+const TAMANO=new ResizeObserver(E=>{const r=E[0]&&E[0].contentRect;if(!r||!$('#bd')||matchMedia('print').matches)return;
+ const t0=TAM0;TAM0={w:r.width,h:r.height};if(t0&&Math.abs(r.width-t0.w)<1&&(S.amp||S.zman))return;fitZoom()});
 function autoScroll(e){const w=$('#wrap'),r=w.getBoundingClientRect(),m=40;if(e.clientX<r.left+m)w.scrollLeft-=12;else if(e.clientX>r.right-m)w.scrollLeft+=12;if(e.clientY<r.top+m)w.scrollTop-=12;else if(e.clientY>r.bottom-m)w.scrollTop+=12}
 function cellAt(p,pt){const g=tGeom(p),lx=pt.x-p.x,ly=pt.y-p.y+p.h/2;if(p.t.foot&&ly>p.h-g.ft)return{r:'foot',c:0};let r=ly<g.hd?0:1+Math.floor((ly-g.hd)/g.rh);r=Math.max(0,Math.min(p.t.rows,r));let c=0;for(let i=0;i<p.t.cols;i++)if(lx>=g.xs[i])c=i;return{r,c}}
 function linkTap(p){if(!S.from){S.from=p.id;render();return}if(S.from===p.id){S.from=null;render();return}const a=S.from;let c;mut(()=>{c={id:nid('c'),a,b:p.id,l:'',st:S.org.cs||'arrow'};if(c.st==='thick'&&kd(S.P.find(q=>q.id===a)).shape!=='circle')c.st='line';S.C.push(c);S.from=null});const A=S.P.find(q=>q.id===a);if(S.org.needLabel||S.org.n===19||kd(A).shape==='diamond'){S.selC=c.id;render();editConn(c)}}
@@ -3505,7 +3544,7 @@ document.addEventListener('click',e=>{const sl=e.target.closest('a[href^="#"]');
  if(t.id==='tgl'){const s=$('#side');if(esCel()){panelOculto(!s.classList.contains('closed'))}else{const b=$('.bld');b.classList.toggle('nop');t.textContent=b.classList.contains('nop')?'Ver panel':'Ocultar panel'}return}
  if(t.id==='undo')return undo();
  if(t.id==='lnk'||t.id==='lnkoff'){S.link=t.id==='lnk'?!S.link:false;S.from=null;if(S.link){S.sel=S.selC=null}render();return}
- if(t.id==='zi')return zoomBy(1.2);if(t.id==='zo')return zoomBy(1/1.2);if(t.id==='zf'){if(esCel())S.todo=!S.todo;return fitZoom()}
+ if(t.id==='zi')return zoomBy(1.2);if(t.id==='zo')return zoomBy(1/1.2);if(t.id==='zf'){if(esCel()){S.amp=!S.amp;S.todo=false}return fitZoom()}
  if(t.id==='read')return readOut();if(t.id==='img')return exportImg();
  if(t.id==='clr')return dialog('¿Vaciar el tablero?','<p>Se quitarán todas las piezas. Después podrás volver a armarlo con la <b>plantilla en blanco</b>, con el <b>ejemplo</b> o pieza por pieza con <b>🧩 Piezas</b>. Si fue por error, usa «↶ Deshacer».</p>',()=>{mut(()=>{S.P=[];S.C=[];S.sel=S.selC=null})});
  if(t.id==='rev'){const R=review();$('#revout').innerHTML=R.map(([k2,m])=>`<li style="color:${k2===2?'var(--G)':k2===1?'var(--Y)':'var(--R)'};font-weight:bold">${k2===2?'✔':k2===1?'●':'!'} ${esc(m)}</li>`).join('');return}
@@ -3532,12 +3571,15 @@ new MutationObserver(()=>{clearTimeout(tablasFichas.t);tablasFichas.t=setTimeout
    El motor hace el micrófono, la franja «Te escucho», la puntuación del dictado, los botones repetidos («el dos»),
    bajar y subir la pantalla, leer en voz alta, «espera» y la ayuda. Aquí solo quedan las órdenes propias de la app. */
 /*!
- * Voz Accesible 2.5.1: control por voz en español, en lenguaje natural, para cualquier página web.
+ * Voz Accesible 2.5.2: control por voz en español, en lenguaje natural, para cualquier página web.
  * Motor común de Organizatones para Preguntones, NoteKiebres, Vozcalizador, EVAU, Tandas de acomodo y El cajero
  * (Profr. Eduardo Kantún Martínez, con colaboración de IA). Licencia: úsese y adáptese libremente citando la fuente.
  *
  * Un solo archivo, sin dependencias. Usa el reconocimiento de voz del navegador (Chrome o Edge; necesita internet
  * y permiso para el micrófono). Funciona con una etiqueta script (src="voz-accesible.js"), pegado dentro de la página o como módulo (CommonJS/AMD).
+ *
+ * Novedades v2.5.2 (04/12/2026): «scroll up» / «scroll arriba» suben (antes bajaban: «scroll» contaba como abajo);
+ *   «avanza la pantalla», «siguiente pantalla» y «hasta el inicio» desplazan.
  *
  * Novedades v2.5.1 (30/11/2026): aviso claro de que el micrófono necesita internet (la primera vez en cada aparato, al principio
  *   de la ayuda y cuando no hay conexión: entonces no se enciende y lo explica).
@@ -4373,20 +4415,26 @@ new MutationObserver(()=>{clearTimeout(tablasFichas.t);tablasFichas.t=setTimeout
      «regresa a la página anterior». Solo actúa si la frase no nombra otra cosa («baja el volumen» no desplaza). */
   var MV_RELLENO = {}; ('la el lo los las de del a al hacia para mas un una poco poquito tantito ligeramente mucho bastante harto pantalla pagina hoja vista ' +
     've ir vete quiero ver muestrame ensename me que por favor hasta todo toda en esta este donde estaba sigue ahi y lista texto').split(' ').forEach(function (w) { MV_RELLENO[w] = 1; });
-  var MV_ABAJO = /^(baja|bajale|bajala|bajar|bajando|vaya|abajo|desliza|deslizate|desplaza|desplazate|desplazar|scroll|scrol|escrol|desciende|descender|down)$/,
+  /* 2.5.2: «scroll», «desplaza» y «desliza» no dicen hacia dónde: sin otra palabra bajan, pero «scroll up» sube */
+  var MV_ABAJO = /^(baja|bajale|bajala|bajar|bajando|vaya|abajo|desciende|descender|avanza|avanzale|down)$/,
+    MV_NEUTRO = /^(desliza|deslizate|desplaza|desplazate|desplazar|scroll|scrol|escrol)$/,
     MV_ARRIBA = /^(sube|subele|subela|subir|subiendo|arriba|asciende|up)$/,
     MV_ATRAS = /^(regresa|regresar|regresate|regresame|atras|vuelve|volver|vuelvete|anterior)$/,
-    MV_FIN = /^(final|fondo|principio|comienzo)$/;
+    MV_FIN = /^(final|fondo|principio|comienzo|inicio)$/;
   function mvLee(s) {
-    var W = s.split(' ').filter(Boolean), r = { ab: 0, ar: 0, at: 0, W: W };
+    var W = s.split(' ').filter(Boolean), r = { ab: 0, ar: 0, at: 0, W: W }, neutro = 0, sig = 0;
     if (!W.length || W.length > 9) return null;
     for (var i = 0; i < W.length; i++) {
       var w = W[i];
       if (MV_ABAJO.test(w)) r.ab++; else if (MV_ARRIBA.test(w)) r.ar++; else if (MV_ATRAS.test(w)) r.at++;
+      else if (MV_NEUTRO.test(w)) neutro++;
+      else if (w === 'siguiente') sig++; // solo con «pantalla» o «página»: «siguiente» a secas es un botón
       else if (!MV_RELLENO[w] && !MV_FIN.test(w)) return null;
     }
+    if (sig) { if (!/\b(pantalla|pagina|hoja)\b/.test(s)) return null; r.ab++; }
+    if (neutro && !r.ab && !r.ar) r.ab++;
     r.fin = /\b(hasta abajo|al final|hasta el final|al fondo|hasta el fondo|todo abajo)\b/.test(s) || (/\bfinal\b/.test(s) && !r.ar);
-    r.ini = /\b(hasta arriba|al principio|hasta el principio|al comienzo|todo arriba)\b/.test(s);
+    r.ini = /\b(hasta arriba|al principio|hasta el principio|al comienzo|todo arriba|hasta el inicio)\b/.test(s);
     return r;
   }
   function zonaMayor() {
@@ -4823,7 +4871,7 @@ new MutationObserver(()=>{clearTimeout(tablasFichas.t);tablasFichas.t=setTimeout
     return api;
   }
   var api = {
-    version: '2.5.1', configurar: configurar, gruposAyuda: function () { return gruposAyuda(); }, esperar: esperar, seguir: seguir,
+    version: '2.5.2', configurar: configurar, gruposAyuda: function () { return gruposAyuda(); }, esperar: esperar, seguir: seguir,
     /* dictado con puntuación hacia algo que no es un campo: {nombre, alCambiar(texto), alTerminar(texto)} */
     dictar: function (o) { o = o || {}; if (!VZ.on) encender(); dictarEn({ vaPropio: true, alCambiar: o.alCambiar, alTerminar: o.alTerminar }, o.nombre || 'el texto'); return api; },
     dictarCampo: function (el, nombre) { if (!el) return api; if (!VZ.on) encender(); dictarEn(el, nombre || nombreCampo(el).trim().slice(0, 40) || 'el campo'); return api; },
@@ -4867,10 +4915,11 @@ function vozAyudaApp(){const L=[
  ['Responder',['la respuesta es la segunda','elijo la b','creo que es separa las cosas en grupos']],
  SCH?['En clase',['empieza la sesión','siguiente paso','pausa','termina la sesión','haz un sorteo','otro número']]:['Tu plan',['empieza la sesión','siguiente paso','termina la sesión']],
  ['Listas',SCH?['elige 4.º A en grupo','elige escolar en tipo de letra']:['elige escolar en tipo de letra']]];
+ L.push(['Guardar',['guarda','guarda copia en archivo']]);
  if(GEN)L.push(['Tema de color',['modo oscuro','modo claro']]);return L}
 function vozAyudaBase(){return{
  'Bajar y subir la pantalla':['baja la pantalla','bájale tantito','más abajo','sube la pantalla','hasta abajo','hasta arriba'],
- 'Moverte':['abre cuarto grado y luego clases','muéstrame las familias','llévame al inicio','regresa','regresa a la página anterior'],
+ 'Moverte':GEN?['abre la telaraña','muéstrame las familias','llévame al inicio','sal al menú','regresa a la página anterior']:['abre cuarto grado y luego clases','muéstrame las familias','llévame al inicio','sal al menú','regresa a la página anterior'],
  'Tocar cualquier botón por su nombre':SCH?['toca registrar horario','abre Familias','Evaluador']:['abre organizadores','mi avance','toca guardar'],
  'Escribir':['escribe en el tema los animales del mar','escribe Los peces en la idea 2','cambia el criterio por ¿qué comen?','escribe en la fila 2 columna 1 manzana'],
  'Dictado largo con puntuación y corrección':['escribe en el tema','coma','punto','abre pregunta','cierra pregunta','nueva línea','borra la última palabra','listo'],
@@ -5081,7 +5130,7 @@ function natural(c,t){const s=c.s,v=c.v,R=c.R,tx=nlTxt(R),enTablero=S.org&&$('#b
   if(/^(deselecciona|suelta|sueltalo|ninguno|nada seleccionado|quita la seleccion)$/.test(s)){S.sel=S.selC=null;S.cell=null;render();return true}
   if(/^(acerca|acercar|zoom|mas cerca|agranda el tablero|tablero mas grande)$/.test(s))return $('#zi').click(),true;
   if(/^(aleja|alejar|mas lejos|achica el tablero|tablero mas chico|tablero mas pequeno)$/.test(s))return $('#zo').click(),true;
-  if(/^(ver todo|todo el tablero|ver completo|completo|ajusta|ajustar|que se vea todo)$/.test(s)){S.todo=true;fitZoom();return true}}
+  if(/^(ver todo|todo el tablero|ver completo|completo|ajusta|ajustar|que se vea todo)$/.test(s)){S.amp=false;S.todo=false;fitZoom();return true}}
  if(['escribe','pon','cambia'].includes(v)&&R.length&&!/^(otra|otro|una|un) /.test(tx)&&nlEscribir(c))return true;
  if(['mueve','sube','baja'].includes(v)&&nlMover(c))return true;
  if(/^(regresa|vuelve|volver|atras)$/.test(s)&&!visibles('.nav2 .tb:not(.pri)').length&&!SES){history.back();return true}
@@ -5359,7 +5408,16 @@ function usar60(v){const L=lecById(v);if(!L)return;const n=(L.orgs||[])[0];const
 function lecturasView(){page('Lecturas · Organizatones para Preguntones',`<section class="ghead gl" style="--g:var(--P)"><span class="tn">${ico('libro',60)}</span><div><h1>${GEN?'Mis lecturas':'Banco de lecturas'}</h1><p>${GEN?'Las lecturas de ejemplo y las que tú agregues. Elige una y úsala para practicar un organizador.':'Las lecturas de ejemplo y las que agregue el docente de biblioteca o el titular, por grado y nivel. Elija una y úsela en la sesión de 60 minutos.'}</p><p><a class="tb" href="#clases">← ${GEN?'Volver a Mi plan':'Volver a Clases'}</a></p></div></section>${bancoHTML()}`);bancoBind()}
 /* ---------- horario de la biblioteca y «Clase de hoy» ---------- */
 const DIAS10=['','Lunes','Martes','Miércoles','Jueves','Viernes'];
-function horario(){try{const h=JSON.parse(lsGet('oya:horario')||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}}
+/* Horario oficial de la biblioteca (actualizado 2026-11-27). Clases de 60 min y lecturas de 20 min.
+   Se carga una sola vez por versión (oya:horario-v); después el docente puede ajustarlo en 🗓 Horario. */
+const HOR_V='2026-11-27',HOR_ESC=[
+ {d:1,h:'09:00',gr:6,gp:'A',t:20},{d:1,h:'10:00',gr:4,gp:'A',t:20},{d:1,h:'11:30',gr:1,gp:'A',t:20},
+ {d:2,h:'09:00',gr:3,gp:'A',t:20},{d:2,h:'11:30',gr:2,gp:'A',t:60},
+ {d:3,h:'08:00',gr:5,gp:'A',t:60},{d:3,h:'09:00',gr:1,gp:'A',t:60},{d:3,h:'11:30',gr:4,gp:'A',t:60},
+ {d:4,h:'12:30',gr:3,gp:'A',t:60},{d:4,h:'13:30',gr:6,gp:'A',t:60},
+ {d:5,h:'10:00',gr:5,gp:'A',t:20},{d:5,h:'11:30',gr:2,gp:'A',t:20}];
+function horario(){if(SCH&&lsGet('oya:horario-v')!==HOR_V){lsSet('oya:horario',JSON.stringify(HOR_ESC));lsSet('oya:horario-v',HOR_V)}
+ try{const h=JSON.parse(lsGet('oya:horario')||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}}
 const hMin=h=>{const m=String(h||'').match(/^(\d\d?):(\d\d)/);return m?+m[1]*60+ +m[2]:-1};
 function claseHoy(){const H=horario(),d=new Date(),dd=d.getDay(),now=d.getHours()*60+d.getMinutes();
  if(!H.length)return`<p class="clase-hoy">🗓 Si registra el horario de la biblioteca, aquí aparecerá qué grupo toca. <button class="tb sm" data-z="hor">Registrar horario</button></p>`;
@@ -7970,7 +8028,7 @@ const PLGK=()=>'oya:plg15-'+(esCel()?'m':'d');
 /* ---------- v15: celular, barras que se contraen solas a los 5 segundos ---------- */
 const T15={};
 function rec15(k,fn){clearTimeout(T15[k]);T15[k]=setTimeout(fn,5000)}
-function tlsSet(abre){const t=$('.tools');if(!t)return;t.classList.toggle('rec15',!abre);const b=t.querySelector('.tlb15');if(b){b.textContent=abre?'🛠 Ocultar ◂':'🛠 Herramientas ▸';b.setAttribute('aria-expanded',String(abre))}
+function tlsSet(abre){const t=$('.tools');if(!t)return;t.classList.toggle('rec15',!abre);const b=t.querySelector('.tlb15');if(b){b.textContent=abre?'🛠 Ocultar ◂':(esCel()?'🛠 ▸':'🛠 Herramientas ▸');b.setAttribute('aria-expanded',String(abre))}
  if(!abre){const dm=t.querySelector('details.mas-opciones');if(dm&&dm.open)dm.open=false}
  if(abre)rec15('tls',()=>tlsSet(false));else clearTimeout(T15.tls);setTimeout(()=>{try{lecTop()}catch(e){}},30)}
 function momSet(abre){const sd=$('#side');if(!sd)return;sd.classList.toggle('rec15',!abre);const b=sd.querySelector('.mtg15');if(b)b.setAttribute('aria-expanded',String(abre));
@@ -7990,11 +8048,13 @@ const MENU15=[[/^(explorar|explorar ideas|explorar y describir|explorar ideas y 
  [/^(clases|clase|la clase|mi plan|estudio|plan de estudio)$/,'#clases'],[/^(familias|cuaderno|cuaderno de (las )?familias|cuaderno en vivo|mi cuaderno)$/,'#cuaderno'],[/^(metodo|el metodo|metodo de 5 pasos|metodo de cinco pasos)$/,'#metodo'],
  [/^(elegir|elige|cual uso|que organizador uso)$/,'#elegir'],[/^(juego|jugar|el juego|a jugar)$/,'#juego'],[/^(retos|reto)$/,'#retos'],[/^(evaluador|evaluacion|mi avance|avance|rubrica)$/,'#evaluador'],[/^(organizadores|todos los organizadores|los organizadores|lista de organizadores)$/,'#organizadores'],[/^(banco de lecturas|lecturas|mis lecturas)$/,'#lecturas']];
 function nlMenu(s){
+ if(S.org&&/^(guarda|guardar|guardame|descarga|descargar|haz|hazme|saca)( una| la)? copia( de (mi|el|este) (trabajo|organizador|tablero))?( en (un |el )?archivo)?( por favor)?$/.test(s)){saveJSON();toast('Guardando una copia en archivo…',2200);return true}
+ if(/^(guarda|guardar|guardalo|guardala|salva|salvar|graba|grabar)( (el|mi|este|todo el) (trabajo|organizador|tablero|avance))?( por favor)?$/.test(s)){if(S.org){save();toast('Guardando… Tu trabajo se guarda solo en este aparato. Para llevarlo a otro, di «guarda copia en archivo».',3800)}else toast('Tu trabajo se guarda solo mientras lo haces. Para llevarlo a otro aparato, abre el organizador y di «guarda copia en archivo».',3800);return true}
  if(/\b(menu|inicio|principal|portada|pantalla principal)\b/.test(s)&&(/^(sal|salir|salte|salgamos|regresa|regresar|regresame|vuelve|volver|ve|vete|ir|vamos|llevame|lleva me|abre|muestra|muestrame|quiero|pasa|cambia|cierra y)\b/.test(s)||/^(al |el |a )?(menu|inicio|portada)( principal| de inicio)?$/.test(s))){location.hash='#';toast('Menú de inicio');return true}
  const conVerbo=NAV15.test(s);if(S.org&&!conVerbo)return false;
  const r=s.replace(NAV15,'').trim().replace(/^(el|la|los|las|al|a la|a|mi|mis)\s+/,'').replace(/^(boton|seccion|pagina|apartado)( de| del)?\s+/,'').replace(/^(el|la|los|las)\s+/,'').trim();
  if(!r)return false;
- for(const[re,h]of MENU15)if(re.test(r)){if(h==='#elegir'&&S.org&&/^eli/.test(r))return false;if(location.hash!==h)location.hash=h;else route();return true}
+ for(const[re,h]of MENU15)if(re.test(r)){if(h==='#cuaderno'&&GEN&&/^familias$/.test(r)){if(location.hash!=='#organizadores')location.hash='#organizadores';else route();return true}if(h==='#elegir'&&S.org&&/^eli/.test(r))return false;if(location.hash!==h)location.hash=h;else route();return true}
  return false}
 
 /* ---------- v15: orden común; todos los grados ven el mismo organizador la misma semana ----------
